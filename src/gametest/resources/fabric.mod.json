@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "abyssaldepths-gametest",
+  "version": "1.0.0",
+  "name": "Abyssal Depths test",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-client-gametest": ["dev.abyssaldepths.test.AbyssalDepthsClientTest"]
+  },
+  "depends": { "abyssaldepths": "*" }
+}

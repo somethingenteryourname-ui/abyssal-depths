@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "abyssaldepths:krakens_grotto",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 54,
+    "separation": 20,
+    "salt": 61177303
+  }
+}

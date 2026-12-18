@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "abyssaldepths:leviathan_scale",
+    "minecraft:nautilus_shell",
+    "minecraft:glow_ink_sac",
+    "minecraft:prismarine_crystals"
+  ],
+  "result": {
+    "id": "abyssaldepths:abyssal_pearl",
+    "count": 3
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "abyssaldepths",
+  "version": "${version}",
+  "name": "Abyssal Depths",
+  "description": "The world goes down to y -512, caves are much bigger, oceans are as deep as real ones with an abyssal plain and trenches, and the deep is full of new sea life, giant sea monsters and boss structures. Old worlds only change in chunks you have not been to yet.",
+  "authors": ["Vorinity_"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/abyssaldepths/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.abyssaldepths.AbyssalDepths"],
+    "client": ["dev.abyssaldepths.client.AbyssalDepthsClient"]
+  },
+  "mixins": ["abyssaldepths.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "abyssaldepths:item/vampire_squid_spawn_egg"
+  }
+}

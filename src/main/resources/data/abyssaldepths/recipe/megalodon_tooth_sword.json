@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " T ",
+    " T ",
+    " S "
+  ],
+  "key": {
+    "T": "abyssaldepths:megalodon_tooth",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "abyssaldepths:megalodon_tooth_sword",
+    "count": 1
+  }
+}

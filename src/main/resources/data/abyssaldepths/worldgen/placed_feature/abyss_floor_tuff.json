@@ -1,0 +1,24 @@
+{
+  "feature": "abyssaldepths:abyss_floor_tuff",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 2
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "minecraft:surface_relative_threshold_filter",
+      "heightmap": "WORLD_SURFACE_WG",
+      "max_inclusive": -90
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

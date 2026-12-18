@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "abyssaldepths:abyssal_heart",
+    "minecraft:nautilus_shell",
+    "minecraft:glow_ink_sac",
+    "minecraft:prismarine_crystals"
+  ],
+  "result": {
+    "id": "abyssaldepths:abyssal_pearl",
+    "count": 8
+  }
+}

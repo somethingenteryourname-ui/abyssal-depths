@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.abyssaldepths.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "JigsawStructureMixin",
+    "NoiseChunkGeneratorMixin",
+    "OceanMonumentBaseAccessor",
+    "OceanMonumentStructureMixin",
+    "SerializedChunkMixin",
+    "SpawnHelperMixin",
+    "StrongholdStructureMixin",
+    "StructurePiecesCollectorAccessor",
+    "HeightmapMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
