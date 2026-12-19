@@ -26,6 +26,9 @@ jobs:
         with:
           gradle-version: "9.2.0"
 
+      - name: Check data values against Minecraft's limits
+        run: python3 tools/validate_data.py
+
       - name: Build
         run: |
           set -o pipefail
