@@ -52,8 +52,18 @@ jobs:
         continue-on-error: true
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb mesa-utils > /dev/null
-          set -o pipefail
-          timeout 3300 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest --stacktrace 2>&1 | tail -800 > gametest.log
+          export LP_NUM_THREADS=2
+          for attempt in 1 2 3; do
+            timeout 3300 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest --stacktrace > gametest-full.log 2>&1
+            status=$?
+            if grep -q "Timeout loading world" gametest-full.log; then
+              echo "attempt $attempt: the world took too long to load on this machine, trying again"
+              continue
+            fi
+            break
+          done
+          tail -800 gametest-full.log > gametest.log
+          exit $status
 
       - name: Publish build log, jar, test results and screenshots to the build-log branch
         if: always()

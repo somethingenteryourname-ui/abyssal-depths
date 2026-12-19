@@ -257,6 +257,7 @@ public class AbyssalDepthsClientTest implements FabricClientGameTest {
         ctx.runOnClient(mc -> {
             mc.options.getViewDistance().setValue(5);
             mc.options.getSimulationDistance().setValue(5);
+            mc.options.getMaxFps().setValue(15);   // CI renders on the CPU: leave it for world generation
         });
         long t0 = System.nanoTime();
         try (TestSingleplayerContext sp = ctx.worldBuilder()
