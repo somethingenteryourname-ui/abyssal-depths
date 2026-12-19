@@ -3,7 +3,11 @@
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 300
+      "count": 2
+    },
+    {
+      "type": "minecraft:count",
+      "count": 150
     },
     {
       "type": "minecraft:in_square"

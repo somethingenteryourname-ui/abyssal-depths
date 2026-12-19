@@ -20,7 +20,7 @@ OUT="$ROOT/server-test.txt"
 rm -rf "$WORK" && mkdir -p "$WORK/mods" && cd "$WORK"
 
 INSTALLER=$(curl -s https://meta.fabricmc.net/v2/versions/installer | python3 -c 'import json,sys; print(json.load(sys.stdin)[0]["version"])')
-curl -sSfL -o server.jar "https://meta.fabricmc.net/v2/versions/loader/$MC/$LOADER/$INSTALLER/server/jar" || { echo "could not download the Fabric server" > "$OUT"; exit 0; }
+curl -sSfL -o fabric-server-launch.jar "https://meta.fabricmc.net/v2/versions/loader/$MC/$LOADER/$INSTALLER/server/jar" || { echo "could not download the Fabric server" > "$OUT"; exit 0; }
 curl -sSfL -o fabric-api.jar "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/$FAPI/fabric-api-$FAPI.jar" || { echo "could not download Fabric API" > "$OUT"; exit 0; }
 echo "eula=true" > eula.txt
 printf 'online-mode=false\nlevel-seed=abyss\nspawn-protection=0\nview-distance=6\nsimulation-distance=4\nsync-chunk-writes=false\nmax-tick-time=-1\n' > server.properties
@@ -30,7 +30,7 @@ run_phase() {
   local name=$1; shift
   rm -f console logs/latest.log
   mkfifo console
-  java -Xmx4G -jar server.jar nogui < console > "phase-$name.out" 2>&1 &
+  java -Xmx4G -jar fabric-server-launch.jar nogui < console > "phase-$name.out" 2>&1 &
   local pid=$!
   exec 3>console
   local started=no

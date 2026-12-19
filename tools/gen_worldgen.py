@@ -284,15 +284,29 @@ def anchors_absolute(obj, c):
     return walk(obj, fn)
 
 
+COUNT_LIMIT = 256   # the count placement takes at most 256 per step
+
+
 def scale_count(pl, c):
-    for m in pl["placement"]:
+    for i, m in enumerate(pl["placement"]):
         if m["type"] == "minecraft:count":
             v = m["count"]
             if isinstance(v, int):
-                m["count"] = int(round(v * DENSITY_RATIO))
+                n = int(round(v * DENSITY_RATIO))
+                k = -(-n // COUNT_LIMIT)
+                m["count"] = -(-n // k) if k > 1 else n
             elif isinstance(v, dict) and v.get("type") == "minecraft:uniform":
-                v["min_inclusive"] = int(round(v["min_inclusive"] * DENSITY_RATIO))
-                v["max_inclusive"] = int(round(v["max_inclusive"] * DENSITY_RATIO))
+                lo = int(round(v["min_inclusive"] * DENSITY_RATIO))
+                hi = int(round(v["max_inclusive"] * DENSITY_RATIO))
+                k = -(-hi // COUNT_LIMIT)
+                v["min_inclusive"] = lo // k if k > 1 else lo
+                v["max_inclusive"] = -(-hi // k) if k > 1 else hi
+            else:
+                raise AssertionError("count provider " + json.dumps(v))
+            if k > 1:
+                # same total: k copies of every position, each running the smaller count
+                pl["placement"].insert(i, {"type": "minecraft:count", "count": k})
+                c.hit("count_split")
             c.hit("count")
             return
         if m["type"] == "minecraft:rarity_filter":
@@ -392,7 +406,7 @@ def configured_features():
                                           "minecraft:fossil/spine_4_coal", "minecraft:fossil/skull_1_coal", "minecraft:fossil/skull_2_coal",
                                           "minecraft:fossil/skull_3_coal", "minecraft:fossil/skull_4_coal"],
                    "fossil_processors": "minecraft:fossil_rot", "overlay_processors": "minecraft:fossil_coal",
-                   "max_empty_corners_allowed": 8}}
+                   "max_empty_corners_allowed": 7}}
     cf["abyss_floor_tuff"] = {
         "type": "minecraft:disk",
         "config": {"state_provider": {"fallback": {"type": "minecraft:simple_state_provider", "state": {"Name": "minecraft:tuff"}}, "rules": []},
