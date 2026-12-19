@@ -260,10 +260,31 @@ public class AbyssalDepthsClientTest implements FabricClientGameTest {
             mc.options.getMaxFps().setValue(15);   // CI renders on the CPU: leave it for world generation
         });
         long t0 = System.nanoTime();
+        // if the world is still loading after 55 s, show what every thread is doing
+        Thread watch = new Thread(() -> {
+            try {
+                Thread.sleep(55_000);
+            } catch (InterruptedException e) {
+                return;
+            }
+            StringBuilder sb = new StringBuilder("ABYSSTEST THREAD DUMP: world still loading after 55 s\n");
+            for (Map.Entry<Thread, StackTraceElement[]> e : Thread.getAllStackTraces().entrySet()) {
+                sb.append("--- ").append(e.getKey().getName()).append(' ').append(e.getKey().getState()).append('\n');
+                int n = 0;
+                for (StackTraceElement el : e.getValue()) {
+                    sb.append("      at ").append(el).append('\n');
+                    if (++n >= 30) break;
+                }
+            }
+            System.out.println(sb);
+        }, "abyss-load-watch");
+        watch.setDaemon(true);
+        watch.start();
         try (TestSingleplayerContext sp = ctx.worldBuilder()
                 .setUseConsistentSettings(false)
                 .adjustSettings(creator -> creator.setSeed(SEED))
                 .create()) {
+            watch.interrupt();
             log("world created and loaded in " + (System.nanoTime() - t0) / 1_000_000_000L + " s");
             sp.getServer().runOnServer(server -> {
                 GameRules rules = server.getOverworld().getGameRules();
