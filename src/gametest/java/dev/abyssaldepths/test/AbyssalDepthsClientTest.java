@@ -262,7 +262,7 @@ public class AbyssalDepthsClientTest implements FabricClientGameTest {
     public void runTest(ClientGameTestContext ctx) {
         ctx.runOnClient(mc -> {
             mc.options.getViewDistance().setValue(5);
-            mc.options.getSimulationDistance().setValue(5);
+            mc.options.getSimulationDistance().setValue(7);
             mc.options.getMaxFps().setValue(15);   // CI renders on the CPU: leave it for world generation
         });
         long t0 = System.nanoTime();
@@ -810,8 +810,10 @@ public class AbyssalDepthsClientTest implements FabricClientGameTest {
             ServerWorld w = server.getOverworld();
             ServerPlayerEntity p = player(server);
             if (w.getEntityById(id) instanceof AbyssCreature c) {
-                c.timeUntilRegen = 0;
-                c.damage(w, w.getDamageSources().playerAttack(p), c.getMaxHealth() * 0.5F);
+                for (int i = 0; i < 6 && c.getHealth() > c.getMaxHealth() * 0.55F; i++) {
+                    c.timeUntilRegen = 0;
+                    c.damage(w, w.getDamageSources().playerAttack(p), c.getMaxHealth() * 0.2F);
+                }
             }
         });
         ctx.waitTicks(30);
@@ -876,7 +878,7 @@ public class AbyssalDepthsClientTest implements FabricClientGameTest {
             p.sendAbilitiesUpdate();
             if (server.getOverworld().getEntityById(id) instanceof AbyssCreature c) c.setHealth(c.getMaxHealth() * 0.5F);
         });
-        tp(sp, home.x, home.y + 10, home.z - 76, 0, 0);
+        tp(sp, home.x, home.y + 10, home.z - 72, 0, 0);
         ctx.waitTicks(660);
         String after = sp.getServer().computeOnServer(server -> server.getOverworld().getEntityById(id) instanceof AbyssCreature c
                 ? "dormant " + c.isDormant() + " hp " + (int) c.getHealth() + "/" + (int) c.getMaxHealth() : "gone");
@@ -999,7 +1001,12 @@ public class AbyssalDepthsClientTest implements FabricClientGameTest {
             Vec3d f = new Vec3d((focus.getMinX() + focus.getMaxX()) / 2.0, focus.getMinY() + 2, (focus.getMinZ() + focus.getMaxZ()) / 2.0);
             tp(sp, f.x, f.y, f.z, 0, 0);
         } else {
-            Vec3d cam = c.add(0, box.getBlockCountY() * 0.45 + 12, -(size * 0.5 + 10));
+            Vec3d wanted = c.add(0, box.getBlockCountY() * 0.45 + 12, -(size * 0.5 + 10));
+            Vec3d cam = sp.getServer().computeOnServer(server -> {
+                ServerWorld w = server.getOverworld();
+                w.getChunk(BlockPos.ofFloored(wanted));
+                return freeCamera(w, wanted, c);
+            });
             float[] yp = look(cam, c);
             tp(sp, cam.x, cam.y, cam.z, yp[0], yp[1]);
         }

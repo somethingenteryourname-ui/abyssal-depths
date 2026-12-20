@@ -150,9 +150,12 @@ public class LeviathanEntity extends AbyssCreature {
             // coil around the prey; the coil keeps tightening until the body sweeps
             // right over it, then opens up again
             this.orbit += 0.035F * this.speedBoost();
-            double r = 3.0 + 13.0 * (0.5 + 0.5 * Math.cos(this.orbit * 0.5));
-            Vec3d spot = tp.add(Math.cos(this.orbit) * r, Math.sin(this.orbit * 0.6) * 4.0, Math.sin(this.orbit) * r);
+            double r = 0.5 + 15.5 * (0.5 + 0.5 * Math.cos(this.orbit * 0.5));
+            Vec3d spot = tp.add(Math.cos(this.orbit) * r, Math.sin(this.orbit * 0.6) * 4.0 * (r / 16.0), Math.sin(this.orbit) * r);
             this.setSwimGoal(spot, this.profile().cruise * 1.5 * this.speedBoost());
+            // the head snaps at anything it passes close to
+            double reach = this.getWidth() * 0.5 + target.getWidth() * 0.5 + this.profile().reach;
+            if (this.attackCooldown <= 0 && dist < reach + 1.0) this.bite(world, target);
             if (this.random.nextInt(100) == 0) {
                 this.chargeTimer = 70;
                 this.playSound(SoundEvents.ENTITY_ELDER_GUARDIAN_AMBIENT, 4.0F, 0.4F);
