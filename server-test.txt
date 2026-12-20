@@ -1,0 +1,35 @@
+== phase A: vanilla world (no mods)
+phase A started: yes
+[16:44:17] [Server thread/INFO]: Preparing spawn area: 100%
+[16:44:17] [Server thread/INFO]: Done (5.704s)! For help, type "help"
+== phase B: same world with Abyssal Depths
+phase B started: yes
+== phase C: restart, nothing may be filled twice
+phase C started: yes
+-- phase A summary
+errors: 0   heightmap warnings: 0   mixin problems: 0
+-- phase B summary
+[main/INFO]: Abyssal Depths: 17 creatures registered
+[main/INFO]: Abyssal Depths loaded: the world now goes down to y -512.
+[Server thread/INFO]: Abyssal Depths: giving chunks from before the mod a deep foundation (first one: [1, 2]). This happens once per old chunk.
+[Server thread/INFO]: [Not Secure] [Server] CHECK old gold block at y -50 is still there:
+[Server thread/INFO]: Test passed
+[Server thread/INFO]: [Not Secure] [Server] CHECK old area has rock at y -300:
+[Server thread/INFO]: Test passed
+[Server thread/INFO]: [Not Secure] [Server] CHECK old area has bedrock at the new bottom -512:
+[Server thread/INFO]: Test passed
+[Server thread/INFO]: [Not Secure] [Server] CHECK old bedrock floor at -64 was turned into rock (expect failed):
+[Server thread/INFO]: Test failed
+[Server thread/INFO]: [Not Secure] [Server] CHECK old area has no void between -64 and -512 (expect failed):
+[Server thread/INFO]: Test failed
+[Server thread/INFO]: [Not Secure] [Server] CHECK new area has bedrock at -512:
+[Server thread/INFO]: Test passed
+[Server thread/INFO]: Abyssal Depths: 180 chunk(s) from before the mod got their deep foundation this session.
+errors: 0   heightmap warnings: 0   mixin problems: 0
+-- phase C summary
+[main/INFO]: Abyssal Depths: 17 creatures registered
+[main/INFO]: Abyssal Depths loaded: the world now goes down to y -512.
+[Server thread/INFO]: [Not Secure] [Server] CHECK still deepslate at -300 after restart:
+[Server thread/INFO]: Test passed
+errors: 0   heightmap warnings: 0   mixin problems: 0
+region files: old+new 4

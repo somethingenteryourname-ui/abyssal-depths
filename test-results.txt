@@ -1,0 +1,230 @@
+[16:48:24] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST world created and loaded in 26 s
+[16:48:45] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST chunks still rendering after the wait, going on
+[16:48:45] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- world and spawn column
+[16:48:45] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST world bottom=-512 top=319 height=832 sea=63
+[16:48:45] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS world bottom is -512 :: bottom=-512
+[16:48:45] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST spawn at BlockPos{x=24, y=71, z=-4} biome=minecraft:dark_forest
+[16:48:45] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST spawn column -512=bedrock -511=bedrock -509=deepslate -507=deepslate -505=deepslate -503=deepslate -500=deepslate -480=deepslate -440=deepslate -400=deepslate -350=deepslate -300=deepslate -250=deepslate -200=deepslate -150=deepslate -100=deepslate -64=deepslate -60=deepslate -30=deepslate 0=moss_block 30=stone 
+[16:48:46] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST spawn band y -512..-480: air 1.7% lava 0.28% ores per 1000 1.33 diamonds 35 bedrock 19034
+[16:48:46] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST spawn band y -480..-400: air 3.2% lava 0.00% ores per 1000 1.92 diamonds 194 bedrock 0
+[16:48:46] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST spawn band y -400..-320: air 1.1% lava 0.00% ores per 1000 2.20 diamonds 255 bedrock 0
+[16:48:46] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST spawn band y -320..-240: air 1.0% lava 0.00% ores per 1000 1.82 diamonds 230 bedrock 0
+[16:48:46] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST spawn band y -240..-160: air 4.9% lava 0.00% ores per 1000 2.15 diamonds 252 bedrock 0
+[16:48:46] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST spawn band y -160..-100: air 2.8% lava 0.06% ores per 1000 2.00 diamonds 234 bedrock 0
+[16:48:46] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST spawn band y -100..-64: air 14.6% lava 0.00% ores per 1000 4.52 diamonds 364 bedrock 0
+[16:48:46] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST spawn band y -64..0: air 23.6% lava 0.00% ores per 1000 6.18 diamonds 518 bedrock 0
+[16:48:46] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST spawn band y 0..64: air 8.3% lava 0.00% ores per 1000 12.76 diamonds 7 bedrock 0
+[16:48:46] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS bedrock only at the new bottom :: bottom band 19034, -64..0 band 0
+[16:48:46] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS ores below -64 :: 5952 ore blocks between -480 and -64 in 5x5 chunks
+[16:48:46] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS lava sea near the bottom :: 564 lava blocks in y -512..-480
+[16:48:50] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- world and spawn column took 5 s
+[16:48:50] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- cave survey
+[16:49:01] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST cave survey: 1024 noise columns over 900x900 blocks in 10089 ms
+[16:49:01] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST cave band y -504..-440: 5.7% open (3.7% of it water/lava)
+[16:49:01] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST cave band y -440..-360: 19.5% open (4.0% of it water/lava)
+[16:49:01] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST cave band y -360..-280: 23.6% open (5.6% of it water/lava)
+[16:49:01] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST cave band y -280..-200: 28.2% open (5.5% of it water/lava)
+[16:49:01] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST cave band y -200..-120: 17.9% open (2.5% of it water/lava)
+[16:49:01] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST cave band y -120..-64: 18.7% open (2.7% of it water/lava)
+[16:49:01] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST cave band y -64..0: 20.0% open (3.3% of it water/lava)
+[16:49:01] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS lots of cave space deep down :: 22.3% open between -440 and -120
+[16:49:01] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST abyss cavern noise opens 20.4% of y -410..-220 (2400x2400 blocks)
+[16:49:01] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST tall open cave spots near spawn: [BlockPos{x=24, y=-171, z=-32}, BlockPos{x=24, y=-422, z=-60}, BlockPos{x=24, y=-176, z=-60}] (of 1207)
+[16:49:01] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- cave survey took 10 s
+[16:49:01] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- deep ocean survey and dive
+[16:49:01] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST locate deep ocean took 7 ms: BlockPos{x=600, y=60, z=572} minecraft:deep_ocean
+[16:49:01] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS deep ocean near spawn :: BlockPos{x=600, y=60, z=572}
+[16:49:01] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST floor profile from spawn (distance:floorY) 0:64 40:70 81:71 122:83 162:111 203:103 244:101 285:105 325:112 366:71 407:73 448:68 488:64 529:60 570:58 610:64 651:55 692:31 733:-43 773:-112 814:-165 855:-250 896:-250 936:-246 977:-248 1018:-246 1058:-238 1099:-197 1140:-232 1181:-249 1221:-251 1262:-286 1303:-258 
+[16:49:02] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ocean grid: 255 ocean samples, floor min=-443 avg=-104 max=50
+[16:49:02] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ocean floor histogram -500..-450:0 -450..-400:9 -400..-350:4 -350..-300:7 -300..-250:24 -250..-200:33 -200..-150:19 -150..-100:10 -100..-50:33 -50..0:27 0..50:88 50..100:1 
+[16:49:02] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS ocean much deeper than vanilla :: average ocean floor -104 (vanilla is about 30-45)
+[16:49:02] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS deep trenches exist :: deepest sample -443
+[16:49:02] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST deepest spot BlockPos{x=664, y=-443, z=508} biome=minecraft:deep_ocean
+[16:49:02] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST abyssal plain candidate BlockPos{x=600, y=-35, z=572} (floor -316..-65 over 56x56 blocks)
+[16:49:02] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST abyssal plain candidate BlockPos{x=600, y=-33, z=636} (floor -248..-63 over 56x56 blocks)
+[16:49:02] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST abyssal plain candidate BlockPos{x=664, y=-218, z=572} (floor -377..-248 over 56x56 blocks)
+[16:49:02] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST abyssal plain candidate BlockPos{x=664, y=-197, z=636} (floor -249..-227 over 56x56 blocks)
+[16:49:02] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS open abyssal plains exist :: flattest deep floor nearby varies by 22 blocks; creature tests at BlockPos{x=664, y=-197, z=636}
+[16:49:30] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST generated column at 664,508: floor=-443 water blocks above it=506 floor block=tuff
+[16:49:30] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS water reaches the deep floor :: 506 blocks of water in the column
+[16:49:50] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST trench floor blocks (81x81 around the dive): [deepslate=81257, tuff=1616, gravel=937, lava=804, sculk=466, sculk_vein=296, smooth_basalt=237, glow_lichen=76, deepslate_iron_ore=54, deepslate_redstone_ore=41, deepslate_diamond_ore=38, sea_pickle=34, magma_block=17, deepslate_lapis_ore=16, bubble_column=13, deepslate_gold_ore=5, sculk_sensor=1]
+[16:50:05] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- deep ocean survey and dive took 64 s
+[16:50:05] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- natural deep sea spawning
+[16:50:15] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST natural spawns at the trench after 10 s: {snailfish=19, giant_isopod=2}
+[16:50:25] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST natural spawns at the trench after 20 s: {snailfish=24, giant_isopod=8, dumbo_octopus=2}
+[16:50:35] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST natural spawns at the trench after 30 s: {snailfish=24, giant_isopod=8, dumbo_octopus=2}
+[16:50:45] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST natural spawns at the trench after 40 s: {snailfish=24, giant_isopod=8, dumbo_octopus=2}
+[16:50:45] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS deep sea life spawns by itself at the trench :: most seen at once per kind: {snailfish=24, giant_isopod=8, dumbo_octopus=2}
+[16:50:55] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST natural spawns at the abyssal plain after 10 s: {jellyfish=11, anglerfish=3, gulper_eel=1, lanternfish=14, vampire_squid=1}
+[16:51:05] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST natural spawns at the abyssal plain after 20 s: {abyssal_shark=1, anglerfish=6, jellyfish=11, gulper_eel=1, lanternfish=14, vampire_squid=1}
+[16:51:15] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST natural spawns at the abyssal plain after 30 s: {abyssal_shark=1, anglerfish=6, jellyfish=11, gulper_eel=1, lanternfish=14, vampire_squid=1}
+[16:51:25] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST natural spawns at the abyssal plain after 40 s: {anglerfish=6, abyssal_shark=1, jellyfish=10, gulper_eel=1, lanternfish=12, vampire_squid=1}
+[16:51:25] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS deep sea life spawns by itself at the abyssal plain :: most seen at once per kind: {jellyfish=11, anglerfish=6, gulper_eel=1, lanternfish=14, vampire_squid=1, abyssal_shark=1}
+[16:51:26] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- natural deep sea spawning took 80 s
+[16:51:26] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- creature line-up
+[16:51:30] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- creature line-up took 3 s
+[16:51:30] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- giants
+[16:51:32] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST 20_megalodon at BlockPos{x=666, y=-199, z=636} hp 280.0/280.0 in water true camera BlockPos{x=665, y=-196, z=623}
+[16:51:35] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST 21_kraken at BlockPos{x=664, y=-195, z=637} hp 420.0/420.0 in water true camera BlockPos{x=679, y=-192, z=638}
+[16:51:45] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST 22_leviathan at BlockPos{x=673, y=-200, z=637} hp 650.0/650.0 in water true camera BlockPos{x=672, y=-193, z=663}
+[16:51:48] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- giants took 18 s
+[16:51:48] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- bosses awake
+[16:51:50] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST 30_boss_drowned_warlord at BlockPos{x=665, y=-195, z=638} hp 450.0/450.0 in water true camera BlockPos{x=676, y=-192, z=633}
+[16:51:52] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST 31_boss_megalodon_alpha at BlockPos{x=665, y=-196, z=637} hp 700.0/700.0 in water true camera BlockPos{x=676, y=-192, z=625}
+[16:51:55] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST 32_boss_kraken_matriarch at BlockPos{x=664, y=-195, z=637} hp 900.0/900.0 in water true camera BlockPos{x=682, y=-190, z=636}
+[16:52:05] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST 33_boss_elder_leviathan at BlockPos{x=675, y=-198, z=632} hp 1024.0/1024.0 in water true camera BlockPos{x=667, y=-191, z=661}
+[16:52:06] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- bosses awake took 18 s
+[16:52:06] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- boss fights
+[16:52:21] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST fight megalodon: player took 4.1000004 damage in 1 of 15 seconds (Resistance III), came as close as 5.1 blocks; monster hp 280/280 dist 6 minions 23 dormant false
+[16:52:21] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS megalodon attacks the player :: damage taken 4.1000004, closest 5.1
+[16:52:25] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS megalodon can be killed and drops loot :: dead true drops {megalodon_tooth=2, bone=6, cod=6, prismarine_shard=2}
+[16:52:40] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST fight kraken: player took 20.633333 damage in 6 of 15 seconds (Resistance III), came as close as 6.3 blocks; monster hp 420/420 dist 7 minions 24 dormant false
+[16:52:40] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS kraken attacks the player :: damage taken 20.633333, closest 6.3
+[16:52:44] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS kraken can be killed and drops loot :: dead true drops {kraken_ink=2, ink_sac=9, glow_ink_sac=3}
+[16:52:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST fight leviathan: player took 32.0 damage in 4 of 15 seconds (Resistance III), came as close as 2.6 blocks; monster hp 650/650 dist 2 minions 26 dormant false
+[16:52:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS leviathan attacks the player :: damage taken 32.0, closest 2.6
+[16:53:03] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS leviathan can be killed and drops loot :: dead true drops {leviathan_scale=3, bone=10, prismarine_crystals=5}
+[16:53:13] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST fight drowned_warlord: player took 25.6 damage in 5 of 10 seconds (Resistance III), came as close as 5.3 blocks; monster hp 450/450 dist 7 phase 0 minions 24 dormant false
+[16:53:13] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS drowned_warlord attacks the player :: damage taken 25.6, closest 5.3
+[16:53:14] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS drowned_warlord enters phase 2 below 67% health :: hp 218 phase 1
+[16:53:16] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS drowned_warlord can be killed and drops loot :: dead true drops {warlord_crown=1, abyssal_heart=1, trident=1, gold_ingot=16, emerald=9, diamond=4, nautilus_shell=4}
+[16:53:27] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST fight megalodon_alpha: player took 7.2 damage in 1 of 10 seconds (Resistance III), came as close as 5.9 blocks; monster hp 700/700 dist 13 phase 0 minions 27 dormant false
+[16:53:27] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS megalodon_alpha attacks the player :: damage taken 7.2, closest 5.9
+[16:53:28] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS megalodon_alpha enters phase 2 below 67% health :: hp 327 phase 1
+[16:53:30] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS megalodon_alpha can be killed and drops loot :: dead true drops {megalodon_tooth=4, abyssal_heart=1, diamond=6, gold_block=1, heart_of_the_sea=1}
+[16:53:40] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST fight kraken_matriarch: player took 11.200001 damage in 2 of 10 seconds (Resistance III), came as close as 6.7 blocks; monster hp 900/900 dist 6 phase 0 minions 33 dormant false
+[16:53:40] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS kraken_matriarch attacks the player :: damage taken 11.200001, closest 6.7
+[16:53:42] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS kraken_matriarch enters phase 2 below 67% health :: hp 429 phase 1
+[16:53:44] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS kraken_matriarch can be killed and drops loot :: dead true drops {abyssal_heart=1, kraken_ink=5, diamond=8, glow_ink_sac=15, netherite_scrap=1, enchanted_book=1, slime_ball=2}
+[16:53:54] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST fight elder_leviathan: player took 10.4 damage in 1 of 10 seconds (Resistance III), came as close as 3.2 blocks; monster hp 1024/1024 dist 3 phase 0 minions 32 dormant false
+[16:53:54] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS elder_leviathan attacks the player :: damage taken 10.4, closest 3.2
+[16:53:55] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS elder_leviathan enters phase 2 below 67% health :: hp 520 phase 1
+[16:53:57] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS elder_leviathan can be killed and drops loot :: dead true drops {abyssal_heart=2, leviathan_scale=9, netherite_ingot=1, diamond=11, totem_of_undying=1, enchanted_golden_apple=1}
+[16:53:57] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- boss fights took 111 s
+[16:53:57] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- sleeping boss wakes up and resets
+[16:54:00] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS boss sleeps while nobody is near :: player 70 blocks away
+[16:54:06] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS boss wakes when a player comes close :: after 5.5 s at 14 blocks
+[16:54:38] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS boss resets when everyone leaves :: dormant true hp 700/700
+[16:54:38] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- sleeping boss wakes up and resets took 40 s
+[16:54:38] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- structures
+[16:54:38] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST locate sunken_citadel near 664, -443, 508 took 44 ms: BlockPos{x=144, y=0, z=992}
+[16:54:38] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS sunken_citadel generates :: nearest BlockPos{x=144, y=0, z=992}
+[16:54:38] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST sunken_citadel real box BlockBox{minX=144, minY=-110, minZ=992, maxX=193, maxY=-75, maxZ=1041} pieces 1 ground/sea floor over it -178..-67 (center -107) biome minecraft:lukewarm_ocean
+[16:55:03] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST sunken_citadel: 6 loot chests {chests/sunken_citadel=6} bosses [drowned_warlord dormant=true at BlockPos{x=168, y=-104, z=1008}]
+[16:55:03] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS sunken_citadel has loot :: 6 chests
+[16:55:03] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS sunken_citadel has its sleeping boss :: [drowned_warlord dormant=true at BlockPos{x=168, y=-104, z=1008}]
+[16:55:03] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS sunken_citadel sits on the sea floor :: bottom -110, floor -178..-67
+[16:55:09] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST locate bone_reef near 664, -443, 508 took 23 ms: BlockPos{x=304, y=0, z=1088}
+[16:55:09] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS bone_reef generates :: nearest BlockPos{x=304, y=0, z=1088}
+[16:55:09] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST bone_reef real box BlockBox{minX=261, minY=-255, minZ=1088, maxX=304, maxY=-228, maxZ=1153} pieces 1 ground/sea floor over it -268..-226 (center -253) biome minecraft:deep_lukewarm_ocean
+[16:55:21] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST bone_reef: 3 loot chests {chests/bone_reef=3} bosses [megalodon_alpha dormant=true at BlockPos{x=282, y=-252, z=1118}]
+[16:55:21] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS bone_reef has loot :: 3 chests
+[16:55:21] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS bone_reef has its sleeping boss :: [megalodon_alpha dormant=true at BlockPos{x=282, y=-252, z=1118}]
+[16:55:21] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS bone_reef sits on the sea floor :: bottom -255, floor -268..-226
+[16:55:26] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST locate krakens_grotto near 664, -443, 508 took 40 ms: BlockPos{x=400, y=0, z=1248}
+[16:55:26] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS krakens_grotto generates :: nearest BlockPos{x=400, y=0, z=1248}
+[16:55:26] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST krakens_grotto real box BlockBox{minX=343, minY=-250, minZ=1248, maxX=400, maxY=-217, maxZ=1305} pieces 1 ground/sea floor over it -255..-222 (center -248) biome minecraft:deep_lukewarm_ocean
+[16:55:38] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST krakens_grotto: 3 loot chests {chests/krakens_grotto=3} bosses [kraken_matriarch dormant=true at BlockPos{x=371, y=-241, z=1277}]
+[16:55:38] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS krakens_grotto has loot :: 3 chests
+[16:55:38] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS krakens_grotto has its sleeping boss :: [kraken_matriarch dormant=true at BlockPos{x=371, y=-241, z=1277}]
+[16:55:38] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS krakens_grotto sits on the sea floor :: bottom -250, floor -255..-222
+[16:55:42] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST locate leviathans_sanctum near 664, -443, 508 took 43 ms: BlockPos{x=-1824, y=0, z=-1696}
+[16:55:42] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS leviathans_sanctum generates :: nearest BlockPos{x=-1824, y=0, z=-1696}
+[16:55:42] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST leviathans_sanctum real box BlockBox{minX=-1824, minY=-201, minZ=-1696, maxX=-1759, maxY=-158, maxZ=-1631} pieces 1 ground/sea floor over it -242..-128 (center -198) biome minecraft:deep_frozen_ocean
+[16:56:07] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST leviathans_sanctum: 4 loot chests {chests/leviathans_sanctum=4} bosses [elder_leviathan dormant=true at BlockPos{x=-1791, y=-172, z=-1663}]
+[16:56:07] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS leviathans_sanctum has loot :: 4 chests
+[16:56:07] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS leviathans_sanctum has its sleeping boss :: [elder_leviathan dormant=true at BlockPos{x=-1791, y=-172, z=-1663}]
+[16:56:07] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS leviathans_sanctum sits on the sea floor :: bottom -201, floor -242..-128
+[16:56:14] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST locate abyssal_ruins near 664, -443, 508 took 0 ms: BlockPos{x=656, y=0, z=448}
+[16:56:14] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS abyssal_ruins generates :: nearest BlockPos{x=656, y=0, z=448}
+[16:56:14] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST abyssal_ruins real box BlockBox{minX=637, minY=-192, minZ=448, maxX=656, maxY=-177, maxZ=467} pieces 1 ground/sea floor over it -249..-116 (center -190) biome minecraft:deep_ocean
+[16:56:22] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST abyssal_ruins: 1 loot chests {chests/abyssal_ruins=1} bosses []
+[16:56:22] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS abyssal_ruins has loot :: 1 chests
+[16:56:22] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS abyssal_ruins sits on the sea floor :: bottom -192, floor -249..-116
+[16:56:24] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- structures took 105 s
+[16:56:24] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- vanilla structures
+[16:56:27] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST locate ocean_monument near 664, -443, 508 took 2707 ms: BlockPos{x=-288, y=0, z=1808}
+[16:56:27] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS ocean_monument generates :: nearest BlockPos{x=-288, y=0, z=1808}
+[16:56:27] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ocean_monument real box BlockBox{minX=-317, minY=-230, minZ=1779, maxX=-260, maxY=-208, maxZ=1836} pieces 1 ground/sea floor over it -244..-216 (center -230) biome minecraft:deep_lukewarm_ocean
+[16:56:27] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS monument sits on an even deep floor :: monument bottom -230, floor -244..-216
+[16:56:49] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST locate trial_chambers near 664, -443, 508 took 2 ms: BlockPos{x=768, y=0, z=336}
+[16:56:49] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS trial_chambers generates :: nearest BlockPos{x=768, y=0, z=336}
+[16:56:49] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST trial_chambers real box BlockBox{minX=705, minY=-242, minZ=260, maxX=797, maxY=-182, maxZ=384} pieces 231 ground/sea floor over it -175..72 (center 39) biome minecraft:deep_dark
+[16:56:49] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS trial chambers are inside the rock :: chambers -242..-182, lowest ground or sea floor over them -175
+[16:57:15] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS trial chambers are not flooded :: water 7515 solid 328784 (loaded part)
+[16:57:20] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST locate stronghold near 664, -443, 508 took 113 ms: BlockPos{x=2032, y=0, z=-880}
+[16:57:20] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS stronghold generates :: nearest BlockPos{x=2032, y=0, z=-880}
+[16:57:20] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST stronghold real box BlockBox{minX=1935, minY=-440, minZ=-930, maxX=2103, maxY=-402, maxZ=-797} pieces 253 ground/sea floor over it -393..-173 (center -230) biome minecraft:deep_dark
+[16:57:20] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS stronghold is under the ground, not in the water :: stronghold -440..-402, lowest ground or sea floor over it -393
+[16:57:41] [Server thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS stronghold has its End portal :: 12 portal frame blocks in the portal room
+[16:57:43] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- vanilla structures took 78 s
+[16:57:43] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- deep caves
+[16:57:43] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST cave spot BlockPos{x=24, y=-171, z=-32} -> BlockPos{x=24, y=-171, z=-32}
+[16:57:47] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST cave spot BlockPos{x=24, y=-422, z=-60} -> BlockPos{x=24, y=-422, z=-60}
+[16:57:52] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS deep caves you can stand in :: 2 cave screenshots
+[16:57:52] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- deep caves took 9 s
+[16:57:52] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- items
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ---- items took 6 s
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ==== SUMMARY (61 checks)
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS world bottom is -512 :: bottom=-512
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS bedrock only at the new bottom :: bottom band 19034, -64..0 band 0
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS ores below -64 :: 5952 ore blocks between -480 and -64 in 5x5 chunks
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS lava sea near the bottom :: 564 lava blocks in y -512..-480
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS lots of cave space deep down :: 22.3% open between -440 and -120
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS deep ocean near spawn :: BlockPos{x=600, y=60, z=572}
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS ocean much deeper than vanilla :: average ocean floor -104 (vanilla is about 30-45)
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS deep trenches exist :: deepest sample -443
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS open abyssal plains exist :: flattest deep floor nearby varies by 22 blocks; creature tests at BlockPos{x=664, y=-197, z=636}
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS water reaches the deep floor :: 506 blocks of water in the column
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS deep sea life spawns by itself at the trench :: most seen at once per kind: {snailfish=24, giant_isopod=8, dumbo_octopus=2}
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS deep sea life spawns by itself at the abyssal plain :: most seen at once per kind: {jellyfish=11, anglerfish=6, gulper_eel=1, lanternfish=14, vampire_squid=1, abyssal_shark=1}
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS megalodon attacks the player :: damage taken 4.1000004, closest 5.1
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS megalodon can be killed and drops loot :: dead true drops {megalodon_tooth=2, bone=6, cod=6, prismarine_shard=2}
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS kraken attacks the player :: damage taken 20.633333, closest 6.3
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS kraken can be killed and drops loot :: dead true drops {kraken_ink=2, ink_sac=9, glow_ink_sac=3}
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS leviathan attacks the player :: damage taken 32.0, closest 2.6
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS leviathan can be killed and drops loot :: dead true drops {leviathan_scale=3, bone=10, prismarine_crystals=5}
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS drowned_warlord attacks the player :: damage taken 25.6, closest 5.3
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS drowned_warlord enters phase 2 below 67% health :: hp 218 phase 1
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS drowned_warlord can be killed and drops loot :: dead true drops {warlord_crown=1, abyssal_heart=1, trident=1, gold_ingot=16, emerald=9, diamond=4, nautilus_shell=4}
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS megalodon_alpha attacks the player :: damage taken 7.2, closest 5.9
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS megalodon_alpha enters phase 2 below 67% health :: hp 327 phase 1
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS megalodon_alpha can be killed and drops loot :: dead true drops {megalodon_tooth=4, abyssal_heart=1, diamond=6, gold_block=1, heart_of_the_sea=1}
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS kraken_matriarch attacks the player :: damage taken 11.200001, closest 6.7
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS kraken_matriarch enters phase 2 below 67% health :: hp 429 phase 1
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS kraken_matriarch can be killed and drops loot :: dead true drops {abyssal_heart=1, kraken_ink=5, diamond=8, glow_ink_sac=15, netherite_scrap=1, enchanted_book=1, slime_ball=2}
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS elder_leviathan attacks the player :: damage taken 10.4, closest 3.2
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS elder_leviathan enters phase 2 below 67% health :: hp 520 phase 1
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS elder_leviathan can be killed and drops loot :: dead true drops {abyssal_heart=2, leviathan_scale=9, netherite_ingot=1, diamond=11, totem_of_undying=1, enchanted_golden_apple=1}
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS boss sleeps while nobody is near :: player 70 blocks away
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS boss wakes when a player comes close :: after 5.5 s at 14 blocks
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS boss resets when everyone leaves :: dormant true hp 700/700
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS sunken_citadel generates :: nearest BlockPos{x=144, y=0, z=992}
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS sunken_citadel has loot :: 6 chests
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS sunken_citadel has its sleeping boss :: [drowned_warlord dormant=true at BlockPos{x=168, y=-104, z=1008}]
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS sunken_citadel sits on the sea floor :: bottom -110, floor -178..-67
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS bone_reef generates :: nearest BlockPos{x=304, y=0, z=1088}
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS bone_reef has loot :: 3 chests
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS bone_reef has its sleeping boss :: [megalodon_alpha dormant=true at BlockPos{x=282, y=-252, z=1118}]
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS bone_reef sits on the sea floor :: bottom -255, floor -268..-226
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS krakens_grotto generates :: nearest BlockPos{x=400, y=0, z=1248}
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS krakens_grotto has loot :: 3 chests
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS krakens_grotto has its sleeping boss :: [kraken_matriarch dormant=true at BlockPos{x=371, y=-241, z=1277}]
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS krakens_grotto sits on the sea floor :: bottom -250, floor -255..-222
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS leviathans_sanctum generates :: nearest BlockPos{x=-1824, y=0, z=-1696}
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS leviathans_sanctum has loot :: 4 chests
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS leviathans_sanctum has its sleeping boss :: [elder_leviathan dormant=true at BlockPos{x=-1791, y=-172, z=-1663}]
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS leviathans_sanctum sits on the sea floor :: bottom -201, floor -242..-128
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS abyssal_ruins generates :: nearest BlockPos{x=656, y=0, z=448}
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS abyssal_ruins has loot :: 1 chests
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS abyssal_ruins sits on the sea floor :: bottom -192, floor -249..-116
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS ocean_monument generates :: nearest BlockPos{x=-288, y=0, z=1808}
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS monument sits on an even deep floor :: monument bottom -230, floor -244..-216
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS trial_chambers generates :: nearest BlockPos{x=768, y=0, z=336}
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS trial chambers are inside the rock :: chambers -242..-182, lowest ground or sea floor over them -175
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS trial chambers are not flooded :: water 7515 solid 328784 (loaded part)
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS stronghold generates :: nearest BlockPos{x=2032, y=0, z=-880}
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS stronghold is under the ground, not in the water :: stronghold -440..-402, lowest ground or sea floor over it -393
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS stronghold has its End portal :: 12 portal frame blocks in the portal room
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST CHECK PASS deep caves you can stand in :: 2 cave screenshots
+[16:57:59] [Test thread/INFO] (Minecraft) [STDOUT]: ABYSSTEST ==== 61 passed, 0 failed
