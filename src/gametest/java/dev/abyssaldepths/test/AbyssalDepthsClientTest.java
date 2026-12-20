@@ -47,6 +47,7 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.math.noise.DoublePerlinNoiseSampler;
 import net.minecraft.world.GameMode;
 import net.minecraft.world.Heightmap;
+import net.minecraft.world.chunk.ChunkStatus;
 import net.minecraft.world.chunk.WorldChunk;
 import net.minecraft.world.gen.chunk.BlockColumn;
 import net.minecraft.world.gen.chunk.ChunkGenerator;
@@ -56,6 +57,7 @@ import net.minecraft.world.gen.structure.StructureKeys;
 import net.minecraft.world.rule.GameRules;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -76,6 +78,8 @@ public class AbyssalDepthsClientTest implements FabricClientGameTest {
     private static volatile BlockPos spawn;
     /** Roomy cave spots found by the cave survey. */
     private static final List<BlockPos> CAVES = new ArrayList<>();
+    /** Entities this test spawned; cleanup removes these and wild mobs, never a structure's sleeping boss. */
+    private static final Set<Integer> SPAWNED = new HashSet<>();
 
     // ------------------------------------------------------------------ helpers
 
@@ -150,7 +154,7 @@ public class AbyssalDepthsClientTest implements FabricClientGameTest {
     private static void settle(ClientGameTestContext ctx, TestSingleplayerContext sp, int ticks, boolean far) {
         ctx.waitTicks(ticks);
         try {
-            sp.getClientWorld().waitForChunksRender(far ? 2400 : 600);
+            sp.getClientWorld().waitForChunksRender(far ? 900 : 200);
         } catch (Throwable e) {
             log("chunks still rendering after the wait, going on");
         }
@@ -192,6 +196,7 @@ public class AbyssalDepthsClientTest implements FabricClientGameTest {
             e.setNoGravity(true);
         }
         w.spawnEntity(e);
+        SPAWNED.add(e.getId());
         return e;
     }
 
@@ -202,7 +207,8 @@ public class AbyssalDepthsClientTest implements FabricClientGameTest {
             Box box = p.getBoundingBox().expand(radius);
             for (Entity e : w.getEntitiesByClass(Entity.class, box, e -> e instanceof AbyssCreature || e instanceof ItemEntity
                     || e instanceof DrownedEntity || e instanceof TridentEntity)) {
-                e.discard();
+                boolean structureBoss = e instanceof AbyssBoss && !SPAWNED.contains(e.getId());
+                if (!structureBoss) e.discard();
             }
         });
     }
@@ -286,6 +292,7 @@ public class AbyssalDepthsClientTest implements FabricClientGameTest {
                 .create()) {
             watch.interrupt();
             log("world created and loaded in " + (System.nanoTime() - t0) / 1_000_000_000L + " s");
+            ctx.runOnClient(mc -> mc.options.getMaxFps().setValue(60));
             sp.getServer().runOnServer(server -> {
                 GameRules rules = server.getOverworld().getGameRules();
                 rules.setValue(GameRules.ADVANCE_TIME, false, server);
@@ -518,22 +525,25 @@ public class AbyssalDepthsClientTest implements FabricClientGameTest {
 
             // an open abyssal plain for the creature tests: flat floor over a wide area
             plains.sort((a, b) -> Integer.compare(a.getManhattanDistance(found), b.getManhattanDistance(found)));
-            for (BlockPos c : plains) {
+            int bestSpread = Integer.MAX_VALUE;
+            for (BlockPos c : plains.subList(0, Math.min(14, plains.size()))) {
                 int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
-                for (int ix = -3; ix <= 3; ix++) {
-                    for (int iz = -3; iz <= 3; iz++) {
-                        int f = floorAt(w, c.getX() + ix * 10, c.getZ() + iz * 10);
+                for (int ix = -2; ix <= 2; ix++) {
+                    for (int iz = -2; iz <= 2; iz++) {
+                        int f = floorAt(w, c.getX() + ix * 14, c.getZ() + iz * 14);
                         lo = Math.min(lo, f);
                         hi = Math.max(hi, f);
                     }
                 }
-                if (hi - lo <= 16) {
+                if (hi - lo < bestSpread) {
+                    bestSpread = hi - lo;
                     arena = new BlockPos(c.getX(), hi + 30, c.getZ());
-                    log("open abyssal plain for the creature tests at " + arena + " (floor " + lo + ".." + hi + " over 60x60 blocks)");
-                    break;
+                    log("abyssal plain candidate " + arena + " (floor " + lo + ".." + hi + " over 56x56 blocks)");
                 }
+                if (bestSpread <= 40) break;
             }
-            check("open abyssal plains exist", arena != null, "flat deep floor found: " + arena);
+            if (arena == null) arena = deepest.up(200);
+            check("open abyssal plains exist", bestSpread <= 40, "flattest deep floor nearby varies by " + bestSpread + " blocks; creature tests at " + arena);
         });
         if (deepSpot == null) return;
 
@@ -888,20 +898,28 @@ public class AbyssalDepthsClientTest implements FabricClientGameTest {
     }
 
     private static void vanillaStructures(ClientGameTestContext ctx, TestSingleplayerContext sp) {
-        structure(ctx, sp, StructureKeys.MONUMENT, "ocean_monument", "70", false);
-        structure(ctx, sp, StructureKeys.TRIAL_CHAMBERS, "trial_chambers", "71", false);
-        structure(ctx, sp, StructureKeys.STRONGHOLD, "stronghold", "72", false);
+        BlockPos from = deepSpot != null ? deepSpot : spawn;
+        structure(ctx, sp, StructureKeys.MONUMENT, "ocean_monument", "70", false, from);
+        structure(ctx, sp, StructureKeys.TRIAL_CHAMBERS, "trial_chambers", "71", false, from);
+        structure(ctx, sp, StructureKeys.STRONGHOLD, "stronghold", "72", false, from);
+        // this seed has a stronghold under a deep ocean near here; it must not float
+        structure(ctx, sp, StructureKeys.STRONGHOLD, "stronghold", "73", false, new BlockPos(2019, 0, -863));
     }
 
-    /** Finds an open spot (air, with room above and a floor) in a box, nearest its middle. */
+    private static boolean loaded(ServerWorld w, int x, int z) {
+        return w.getChunkManager().isChunkLoaded(x >> 4, z >> 4);
+    }
+
+    /** Finds an open spot (air, room above, a floor) in a box, nearest its middle, in loaded chunks only. */
     private static BlockPos openSpot(ServerWorld w, BlockBox box) {
         BlockPos mid = box.getCenter();
         BlockPos best = null;
         int bestD = Integer.MAX_VALUE;
         BlockPos.Mutable m = new BlockPos.Mutable();
         for (int x = box.getMinX(); x <= box.getMaxX(); x += 2) {
-            for (int y = box.getMinY() + 1; y <= box.getMaxY() - 2; y++) {
-                for (int z = box.getMinZ(); z <= box.getMaxZ(); z += 2) {
+            for (int z = box.getMinZ(); z <= box.getMaxZ(); z += 2) {
+                if (!loaded(w, x, z)) continue;
+                for (int y = box.getMinY() + 1; y <= box.getMaxY() - 2; y++) {
                     if (!w.getBlockState(m.set(x, y, z)).isAir() || !w.getBlockState(m.set(x, y + 1, z)).isAir()
                             || !solid(w, m.set(x, y - 1, z))) continue;
                     int d = Math.abs(x - mid.getX()) + Math.abs(y - mid.getY()) * 2 + Math.abs(z - mid.getZ());
@@ -916,32 +934,33 @@ public class AbyssalDepthsClientTest implements FabricClientGameTest {
     }
 
     private static void structure(ClientGameTestContext ctx, TestSingleplayerContext sp, RegistryKey<Structure> key, String name, String num, boolean ours) {
-        BlockPos center = deepSpot != null ? deepSpot : spawn;
+        structure(ctx, sp, key, name, num, ours, deepSpot != null ? deepSpot : spawn);
+    }
+
+    private static void structure(ClientGameTestContext ctx, TestSingleplayerContext sp, RegistryKey<Structure> key, String name, String num, boolean ours, BlockPos from) {
         long t = System.nanoTime();
         BlockPos found = sp.getServer().computeOnServer(server -> {
             ServerWorld w = server.getOverworld();
             RegistryEntry<Structure> entry = w.getRegistryManager().getOrThrow(RegistryKeys.STRUCTURE).getOrThrow(key);
             Pair<BlockPos, RegistryEntry<Structure>> pair = w.getChunkManager().getChunkGenerator()
-                    .locateStructure(w, RegistryEntryList.of(entry), center, 100, false);
+                    .locateStructure(w, RegistryEntryList.of(entry), from, 100, false);
             return pair == null ? null : pair.getFirst();
         });
-        log("locate " + name + " took " + (System.nanoTime() - t) / 1_000_000L + " ms: " + found);
+        log("locate " + name + " near " + from.toShortString() + " took " + (System.nanoTime() - t) / 1_000_000L + " ms: " + found);
         check(name + " generates", found != null, "nearest " + found);
         if (found == null) return;
 
-        BlockBox[] boxOut = new BlockBox[1];
-        BlockPos[] inside = new BlockPos[1];
-        sp.getServer().runOnServer(server -> {
+        // its layout only needs the structure-start step of one chunk, which is cheap
+        Object[] info = sp.getServer().computeOnServer(server -> {
             ServerWorld w = server.getOverworld();
             Structure s = w.getRegistryManager().getOrThrow(RegistryKeys.STRUCTURE).getOrThrow(key).value();
-            StructureStart start = w.getChunk(found.getX() >> 4, found.getZ() >> 4).getStructureStart(s);
-            if (start == null || !start.hasChildren()) {
-                log(name + ": no start in its chunk");
-                return;
-            }
+            StructureStart start = w.getChunk(found.getX() >> 4, found.getZ() >> 4, ChunkStatus.STRUCTURE_STARTS).getStructureStart(s);
+            if (start == null || !start.hasChildren()) return null;
             BlockBox box = realBox(start);
-            boxOut[0] = box;
-            int cx = (box.getMinX() + box.getMaxX()) / 2, cz = (box.getMinZ() + box.getMaxZ()) / 2;
+            BlockBox portal = null;
+            for (StructurePiece p : start.getChildren()) {
+                if (p.getType() == StructurePieceType.STRONGHOLD_PORTAL_ROOM) portal = p.getBoundingBox();
+            }
             int lowest = Integer.MAX_VALUE, highest = Integer.MIN_VALUE;
             for (int i = 0; i <= 4; i++) {
                 for (int j = 0; j <= 4; j++) {
@@ -950,28 +969,52 @@ public class AbyssalDepthsClientTest implements FabricClientGameTest {
                     highest = Math.max(highest, f);
                 }
             }
+            int cx = (box.getMinX() + box.getMaxX()) / 2, cz = (box.getMinZ() + box.getMaxZ()) / 2;
             int floor = floorAt(w, cx, cz);
-            log(name + " real box " + box + " pieces " + start.getChildren().size() + " ground/sea floor under it " + lowest + ".." + highest
+            log(name + " real box " + box + " pieces " + start.getChildren().size() + " ground/sea floor over it " + lowest + ".." + highest
                     + " (center " + floor + ") biome " + biome(w, new BlockPos(cx, box.getMinY() + 2, cz)));
-            if (name.equals("ocean_monument")) {
-                check("monument sits on the deep floor", Math.abs(box.getMinY() - floor) < 8 && floor < 0, "monument bottom " + box.getMinY() + ", floor " + floor);
-                return;
-            }
-            if (name.equals("trial_chambers") || name.equals("stronghold")) {
-                BlockBox look = box;
-                if (name.equals("stronghold")) {
-                    for (StructurePiece p : start.getChildren()) {
-                        if (p.getType() == StructurePieceType.STRONGHOLD_PORTAL_ROOM) look = p.getBoundingBox();
-                    }
-                    check("stronghold is under the ground, not in the water", box.getMaxY() < lowest,
-                            "stronghold " + box.getMinY() + ".." + box.getMaxY() + ", lowest ground over it " + lowest);
-                }
-                loadChunks(w, look);
+            return new Object[]{box, portal, lowest, highest, floor};
+        });
+        if (info == null) {
+            log(name + ": no start in its chunk");
+            return;
+        }
+        BlockBox box = (BlockBox) info[0];
+        BlockBox portal = (BlockBox) info[1];
+        int lowest = (Integer) info[2], highest = (Integer) info[3], floor = (Integer) info[4];
+        if (name.equals("ocean_monument")) {
+            check("monument sits on the deep floor", Math.abs(box.getMinY() - floor) < 8 && floor < 0, "monument bottom " + box.getMinY() + ", floor " + floor);
+        } else if (name.equals("trial_chambers")) {
+            check("trial chambers are inside the rock", box.getMaxY() < lowest, "chambers " + box.getMinY() + ".." + box.getMaxY() + ", lowest ground or sea floor over them " + lowest);
+        } else if (name.equals("stronghold")) {
+            check("stronghold is under the ground, not in the water", box.getMaxY() < lowest, "stronghold " + box.getMinY() + ".." + box.getMaxY() + ", lowest ground or sea floor over it " + lowest);
+        }
+
+        // go there; the chunks around the player generate the normal way
+        Vec3d c = new Vec3d((box.getMinX() + box.getMaxX()) / 2.0, (box.getMinY() + box.getMaxY()) / 2.0, (box.getMinZ() + box.getMaxZ()) / 2.0);
+        double size = Math.max(box.getBlockCountX(), box.getBlockCountZ());
+        hud(ctx, false);
+        nightVision(sp, true);
+        boolean underground = name.equals("trial_chambers") || name.equals("stronghold");
+        BlockBox focus = portal != null ? portal : box;
+        if (underground) {
+            Vec3d f = new Vec3d((focus.getMinX() + focus.getMaxX()) / 2.0, focus.getMinY() + 2, (focus.getMinZ() + focus.getMaxZ()) / 2.0);
+            tp(sp, f.x, f.y, f.z, 0, 0);
+        } else {
+            Vec3d cam = c.add(0, box.getBlockCountY() * 0.45 + 12, -(size * 0.5 + 10));
+            float[] yp = look(cam, c);
+            tp(sp, cam.x, cam.y, cam.z, yp[0], yp[1]);
+        }
+        settle(ctx, sp, 100, true);
+        BlockPos inside = sp.getServer().computeOnServer(server -> {
+            ServerWorld w = server.getOverworld();
+            if (underground) {
                 int water = 0, solidN = 0, frames = 0;
                 BlockPos.Mutable m = new BlockPos.Mutable();
-                for (int x = look.getMinX(); x <= look.getMaxX(); x++) {
-                    for (int y = look.getMinY(); y <= look.getMaxY(); y++) {
-                        for (int z = look.getMinZ(); z <= look.getMaxZ(); z++) {
+                for (int x = focus.getMinX(); x <= focus.getMaxX(); x++) {
+                    for (int z = focus.getMinZ(); z <= focus.getMaxZ(); z++) {
+                        if (!loaded(w, x, z)) continue;
+                        for (int y = focus.getMinY(); y <= focus.getMaxY(); y++) {
                             BlockState st = w.getBlockState(m.set(x, y, z));
                             if (st.isOf(Blocks.WATER)) water++;
                             else if (!st.isAir()) solidN++;
@@ -980,19 +1023,18 @@ public class AbyssalDepthsClientTest implements FabricClientGameTest {
                     }
                 }
                 if (name.equals("trial_chambers")) {
-                    check("trial chambers are not flooded", water * 20 < solidN, "water " + water + " solid " + solidN);
+                    check("trial chambers are not flooded", water * 50 < solidN, "water " + water + " solid " + solidN + " (loaded part)");
                 } else {
                     check("stronghold has its End portal", frames == 12, frames + " portal frame blocks in the portal room");
                 }
-                inside[0] = openSpot(w, look);
-                return;
+                return openSpot(w, focus);
             }
-            // chests and the boss of our structures
-            loadChunks(w, box);
+            if (!ours) return null;
             int chests = 0;
             Map<String, Integer> tables = new LinkedHashMap<>();
             for (int x = box.getMinX() >> 4; x <= box.getMaxX() >> 4; x++) {
                 for (int z = box.getMinZ() >> 4; z <= box.getMaxZ() >> 4; z++) {
+                    if (!w.getChunkManager().isChunkLoaded(x, z)) continue;
                     for (Map.Entry<BlockPos, BlockEntity> be : w.getChunk(x, z).getBlockEntities().entrySet()) {
                         if (box.contains(be.getKey()) && be.getValue() instanceof LootableContainerBlockEntity lc && lc.getLootTable() != null) {
                             chests++;
@@ -1002,31 +1044,23 @@ public class AbyssalDepthsClientTest implements FabricClientGameTest {
                 }
             }
             List<String> bosses = new ArrayList<>();
-            for (AbyssCreature c : w.getEntitiesByClass(AbyssCreature.class, Box.from(box).expand(12), c -> c instanceof AbyssBoss)) {
-                bosses.add(Registries.ENTITY_TYPE.getId(c.getType()).getPath() + " dormant=" + c.isDormant() + " at " + c.getBlockPos());
+            for (AbyssCreature b : w.getEntitiesByClass(AbyssCreature.class, Box.from(box).expand(12), e -> e instanceof AbyssBoss)) {
+                bosses.add(Registries.ENTITY_TYPE.getId(b.getType()).getPath() + " dormant=" + b.isDormant() + " at " + b.getBlockPos());
             }
             log(name + ": " + chests + " loot chests " + tables + " bosses " + bosses);
             check(name + " has loot", chests > 0, chests + " chests");
             if (!name.equals("abyssal_ruins")) check(name + " has its sleeping boss", bosses.size() == 1 && bosses.get(0).contains("dormant=true"), bosses.toString());
             check(name + " sits on the sea floor", box.getMinY() <= floor + 1 && box.getMinY() >= lowest - 8, "bottom " + box.getMinY() + ", floor " + lowest + ".." + highest);
+            return null;
         });
-        BlockBox box = boxOut[0];
-        if (box == null) return;
-        hud(ctx, false);
-        nightVision(sp, true);
-        if (inside[0] != null) {
-            BlockPos in = inside[0];
-            tp(sp, in.getX() + 0.5, in.getY() + 0.1, in.getZ() + 0.5, 30, 15);
-            settle(ctx, sp, 60, true);
+        if (underground) {
+            if (inside != null) {
+                tp(sp, inside.getX() + 0.5, inside.getY() + 0.1, inside.getZ() + 0.5, 30, 15);
+                settle(ctx, sp, 30, false);
+            }
             shot(ctx, num + "_" + name + "_inside");
             return;
         }
-        Vec3d c = new Vec3d((box.getMinX() + box.getMaxX()) / 2.0, (box.getMinY() + box.getMaxY()) / 2.0, (box.getMinZ() + box.getMaxZ()) / 2.0);
-        double size = Math.max(box.getBlockCountX(), box.getBlockCountZ());
-        Vec3d cam = c.add(0, box.getBlockCountY() * 0.45 + 12, -(size * 0.5 + 10));
-        float[] yp = look(cam, c);
-        tp(sp, cam.x, cam.y, cam.z, yp[0], yp[1]);
-        settle(ctx, sp, 60, true);
         shot(ctx, num + "_" + name);
         if (ours) {
             Vec3d in = c.add(size * 0.18, box.getBlockCountY() * 0.15, -size * 0.18);

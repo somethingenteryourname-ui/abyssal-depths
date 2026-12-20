@@ -1,10 +1,9 @@
 package dev.abyssaldepths.mixin;
 
 import dev.abyssaldepths.DeepWorld;
-import net.minecraft.registry.tag.FluidTags;
-import net.minecraft.util.math.BlockPos;
+import dev.abyssaldepths.world.SeaFloorSink;
+import net.minecraft.structure.StructurePiecesCollector;
 import net.minecraft.world.Heightmap;
-import net.minecraft.world.gen.chunk.VerticalBlockSample;
 import net.minecraft.world.gen.structure.JigsawStructure;
 import net.minecraft.world.gen.structure.Structure;
 import org.spongepowered.asm.mixin.Final;
@@ -15,12 +14,14 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Optional;
+import java.util.function.Consumer;
 
 /**
- * Structures placed at a fixed height (trial chambers, ancient cities) would
- * otherwise end up floating in the middle of the now very deep oceans. Skip a
- * start that lands in open water; structures that sit on the ground or sea
- * floor (villages, the mod's own ruins) are not affected.
+ * Structures placed at a fixed height instead of on the ground (trial chambers,
+ * ancient cities) would stick out into the now very deep oceans. Once such a
+ * structure is laid out, move it down into the rock if any part of it would
+ * be above the sea floor. Structures that sit on the ground or sea floor
+ * (villages, the mod's own ruins) are not affected.
  */
 @Mixin(JigsawStructure.class)
 public abstract class JigsawStructureMixin {
@@ -29,16 +30,19 @@ public abstract class JigsawStructureMixin {
     private Optional<Heightmap.Type> projectStartToHeightmap;
 
     @Inject(method = "getStructurePosition", at = @At("RETURN"), cancellable = true)
-    private void abyssaldepths$notInOpenWater(Structure.Context context, CallbackInfoReturnable<Optional<Structure.StructurePosition>> cir) {
+    private void abyssaldepths$underTheSeaFloor(Structure.Context context, CallbackInfoReturnable<Optional<Structure.StructurePosition>> cir) {
         if (this.projectStartToHeightmap.isPresent()) return;
         if (!DeepWorld.isDeep(context.world().getBottomY())) return;
         Optional<Structure.StructurePosition> result = cir.getReturnValue();
         if (result == null || result.isEmpty()) return;
-        BlockPos p = result.get().position();
-        VerticalBlockSample column = context.chunkGenerator().getColumnSample(p.getX(), p.getZ(), context.world(), context.noiseConfig());
-        if (column.getState(p.getY()).getFluidState().isIn(FluidTags.WATER)
-                || column.getState(p.getY() + 16).getFluidState().isIn(FluidTags.WATER)) {
-            cir.setReturnValue(Optional.empty());
-        }
+        Structure.StructurePosition position = result.get();
+        Optional<Consumer<StructurePiecesCollector>> pieces = position.generator().left();
+        if (pieces.isEmpty()) return;
+        Consumer<StructurePiecesCollector> layOut = pieces.get();
+        Consumer<StructurePiecesCollector> layOutThenSink = collector -> {
+            layOut.accept(collector);
+            SeaFloorSink.apply(collector, context, 6);
+        };
+        cir.setReturnValue(Optional.of(new Structure.StructurePosition(position.position(), layOutThenSink)));
     }
 }
