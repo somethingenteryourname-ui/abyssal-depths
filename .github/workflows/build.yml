@@ -53,6 +53,8 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb mesa-utils > /dev/null
           set +e
+          # the test teleports a lot; Fabric's packet lockstep check trips on that, so turn it off
+          export JAVA_TOOL_OPTIONS="-Dfabric.client.gametest.disableNetworkSynchronizer=true"
           for attempt in 1 2 3; do
             timeout 3300 xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest --stacktrace > gametest-full.log 2>&1
             status=$?

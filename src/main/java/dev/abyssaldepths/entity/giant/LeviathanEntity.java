@@ -116,7 +116,10 @@ public class LeviathanEntity extends AbyssCreature {
             if (this.age % 20 == 0) {
                 PlayerEntity p = world.getClosestPlayer(this.getX(), this.getY(), this.getZ(), this.profile().huntRange,
                         e -> e instanceof LivingEntity le && this.isValidPrey(le));
-                if (p != null) this.setTarget(p);
+                if (p != null) {
+                    this.setTarget(p);
+                    this.orbit = this.random.nextFloat() * 12.5F;   // start the coil anywhere between wide and tight
+                }
             }
             if (this.getTarget() == null) {
                 this.wanderTick(world);
@@ -132,9 +135,11 @@ public class LeviathanEntity extends AbyssCreature {
         }
         if (this.chargeTimer > 0) {
             this.chargeTimer--;
-            this.setSwimGoal(tp.add(target.getVelocity().multiply(5.0)), this.profile().chase * 1.35 * this.speedBoost());
+            // lead a far target, go straight for a close one
+            Vec3d aim = dist > 12.0 ? tp.add(target.getVelocity().multiply(5.0)) : tp;
+            this.setSwimGoal(aim, this.profile().chase * 1.35 * this.speedBoost());
             double reach = this.getWidth() * 0.5 + target.getWidth() * 0.5 + this.profile().reach;
-            if (this.attackCooldown <= 0 && dist < reach + 1.0) {
+            if (this.attackCooldown <= 0 && dist < reach + 2.0) {
                 this.bite(world, target);
                 Vec3d push = tp.subtract(me).normalize();
                 target.addVelocity(push.x * 1.4, 0.5, push.z * 1.4);
@@ -142,12 +147,13 @@ public class LeviathanEntity extends AbyssCreature {
                 this.chargeTimer = 0;
             }
         } else {
-            // coil around the prey, sweeping it with the body
+            // coil around the prey; the coil keeps tightening until the body sweeps
+            // right over it, then opens up again
             this.orbit += 0.035F * this.speedBoost();
-            double r = 16.0;
-            Vec3d spot = tp.add(Math.cos(this.orbit) * r, Math.sin(this.orbit * 0.6) * 5.0, Math.sin(this.orbit) * r);
+            double r = 3.0 + 13.0 * (0.5 + 0.5 * Math.cos(this.orbit * 0.5));
+            Vec3d spot = tp.add(Math.cos(this.orbit) * r, Math.sin(this.orbit * 0.6) * 4.0, Math.sin(this.orbit) * r);
             this.setSwimGoal(spot, this.profile().cruise * 1.5 * this.speedBoost());
-            if (this.random.nextInt(140) == 0) {
+            if (this.random.nextInt(100) == 0) {
                 this.chargeTimer = 70;
                 this.playSound(SoundEvents.ENTITY_ELDER_GUARDIAN_AMBIENT, 4.0F, 0.4F);
             }

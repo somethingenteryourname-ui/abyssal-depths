@@ -14,12 +14,12 @@ A Fabric mod for Minecraft **1.21.11** that turns the oceans into real oceans.
 | Sunken Citadel | shallower oceans | Drowned Warlord (calls drowned, throws tridents) | 450 |
 | Bone Reef | deep oceans | Megalodon Alpha (summons sharks) | 700 |
 | Kraken's Grotto | deep oceans | Kraken Matriarch (whirlpools, ink) | 900 |
-| Leviathan's Sanctum | deep oceans | Elder Leviathan (summons sharks and eels) | 1400 |
+| Leviathan's Sanctum | deep oceans | Elder Leviathan (summons sharks and eels) | 1024, with a tough hide |
 
   The structures also have loot chests. Abyssal Ruins are smaller ruins with loot and no boss, found all over the sea floor.
 
 - **Loot:** the Crown of the Drowned Warlord gives Conduit Power under water. The Megalodon Tooth Sword is stronger than netherite. Abyssal Hearts craft Abyssal Pearls (10 minutes of Water Breathing and Night Vision). You also get Megalodon Teeth, Kraken Ink and Leviathan Scales.
-- **Ocean monuments** sink down to the new deep floor. Strongholds stay at their usual depth, and trial chambers never generate flooded under the sea.
+- **Ocean monuments** sit on the new deep floor. Strongholds and trial chambers keep their usual depth, but under a deep ocean they move down into the rock below the sea floor, so they never float or flood.
 
 ## Using it on your survival world
 

@@ -42,7 +42,7 @@ public class ElderLeviathanEntity extends LeviathanEntity implements AbyssBoss {
 
     public static DefaultAttributeContainer.Builder createAttributes() {
         return LeviathanEntity.createAttributes()
-                .add(EntityAttributes.MAX_HEALTH, 1400.0)
+                .add(EntityAttributes.MAX_HEALTH, 1024.0)   // the most health any mob can have
                 .add(EntityAttributes.ATTACK_DAMAGE, 26.0)
                 .add(EntityAttributes.ARMOR, 20.0)
                 .add(EntityAttributes.FOLLOW_RANGE, 72.0);
@@ -168,8 +168,12 @@ public class ElderLeviathanEntity extends LeviathanEntity implements AbyssBoss {
             if (source.getAttacker() instanceof PlayerEntity) this.boss.beginAwaken(world);
             if (!source.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
         }
+        // its hide takes the edge off every hit: as tough as 1400 health
+        if (!source.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY)) amount *= TOUGHNESS;
         return super.damage(world, source, amount);
     }
+
+    private static final float TOUGHNESS = 1024.0F / 1400.0F;
 
     @Override
     public boolean isInvulnerableTo(ServerWorld world, DamageSource source) {
