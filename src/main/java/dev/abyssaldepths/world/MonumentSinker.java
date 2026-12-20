@@ -28,13 +28,22 @@ public final class MonumentSinker {
         BlockBox box = base.getBoundingBox();
         int cx = (box.getMinX() + box.getMaxX()) / 2;
         int cz = (box.getMinZ() + box.getMaxZ()) / 2;
-        int[][] samples = {{0, 0}, {-18, -18}, {18, -18}, {-18, 18}, {18, 18}};
-        long sum = 0;
-        for (int[] s : samples) {
-            sum += context.chunkGenerator().getHeightOnGround(cx + s[0], cz + s[1], Heightmap.Type.OCEAN_FLOOR_WG, context.world(), context.noiseConfig());
+        // the floor under the whole footprint
+        int[] heights = new int[25];
+        int n = 0;
+        for (int i = -2; i <= 2; i++) {
+            for (int j = -2; j <= 2; j++) {
+                heights[n++] = context.chunkGenerator().getHeightOnGround(cx + i * 14, cz + j * 14, Heightmap.Type.OCEAN_FLOOR_WG, context.world(), context.noiseConfig());
+            }
         }
-        int floor = (int) (sum / samples.length);
-        floor = Math.max(floor, context.world().getBottomY() + 30);
+        java.util.Arrays.sort(heights);
+        if (heights[24] - heights[0] > 36) {
+            // on the edge of a trench or a cliff part of it would float high above the floor
+            // or be buried deep in rock: build it somewhere else instead
+            collector.clear();
+            return;
+        }
+        int floor = Math.max(heights[12], context.world().getBottomY() + 30);
         int dy = floor - box.getMinY();
         if (dy >= -2) return;
         move(base, dy);

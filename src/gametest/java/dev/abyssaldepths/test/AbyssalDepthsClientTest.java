@@ -161,6 +161,15 @@ public class AbyssalDepthsClientTest implements FabricClientGameTest {
         ctx.waitTicks(5);
     }
 
+    /** The game server can run behind the client; wait until it has really done n ticks. */
+    private static void waitServerTicks(ClientGameTestContext ctx, TestSingleplayerContext sp, int n) {
+        int start = sp.getServer().computeOnServer(MinecraftServer::getTicks);
+        for (int i = 0; i < 300; i++) {
+            ctx.waitTicks(20);
+            if (sp.getServer().computeOnServer(MinecraftServer::getTicks) - start >= n) return;
+        }
+    }
+
     private static void shot(ClientGameTestContext ctx, String name) {
         try {
             ctx.takeScreenshot(name);
@@ -879,7 +888,7 @@ public class AbyssalDepthsClientTest implements FabricClientGameTest {
             if (server.getOverworld().getEntityById(id) instanceof AbyssCreature c) c.setHealth(c.getMaxHealth() * 0.5F);
         });
         tp(sp, home.x, home.y + 10, home.z - 72, 0, 0);
-        ctx.waitTicks(660);
+        waitServerTicks(ctx, sp, 640);
         String after = sp.getServer().computeOnServer(server -> server.getOverworld().getEntityById(id) instanceof AbyssCreature c
                 ? "dormant " + c.isDormant() + " hp " + (int) c.getHealth() + "/" + (int) c.getMaxHealth() : "gone");
         check("boss resets when everyone leaves", after.startsWith("dormant true") && after.contains("700/700"), after);
@@ -983,7 +992,8 @@ public class AbyssalDepthsClientTest implements FabricClientGameTest {
         BlockBox portal = (BlockBox) info[1];
         int lowest = (Integer) info[2], highest = (Integer) info[3], floor = (Integer) info[4];
         if (name.equals("ocean_monument")) {
-            check("monument sits on the deep floor", Math.abs(box.getMinY() - floor) < 8 && floor < 0, "monument bottom " + box.getMinY() + ", floor " + floor);
+            check("monument sits on an even deep floor", box.getMinY() >= lowest - 2 && box.getMinY() <= highest + 2 && highest - lowest <= 40 && floor < 0,
+                    "monument bottom " + box.getMinY() + ", floor " + lowest + ".." + highest);
         } else if (name.equals("trial_chambers")) {
             check("trial chambers are inside the rock", box.getMaxY() < lowest, "chambers " + box.getMinY() + ".." + box.getMaxY() + ", lowest ground or sea floor over them " + lowest);
         } else if (name.equals("stronghold")) {
